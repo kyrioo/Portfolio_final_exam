@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Yuan Kyle Hilario | Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="site-title">
+        <a href="index.html">Yuan Kyle Hilario</a>
+    </div>
+    <nav class="site-nav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html" class="active">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Contact Us</h1>
+
+    <div id="confirmationBox" class="confirmation-box" style="display: none;">
+        <h3>Thanks for reaching out, <span id="confirmName"></span>!</h3>
+        <p>Your message has been prepared. Here's what will be sent:</p>
+        <p><strong>Name:</strong> <span id="confirmNameRepeat"></span></p>
+        <p><strong>Email:</strong> <span id="confirmEmail"></span></p>
+        <p><strong>Message:</strong><br><span id="confirmMessage"></span></p>
+    </div>
+
+    <div id="formWrapper">
+        <p>Have a question or just want to say hello? Send a message below.</p>
+
+        <form class="contact-form" id="contactForm">
+
+            <label for="myName">Name:</label>
+            <input type="text" id="myName" name="myName" required>
+
+            <label for="myEmail">E-mail:</label>
+            <input type="email" id="myEmail" name="myEmail" required>
+
+            <label for="myMessage">Message:</label>
+            <textarea id="myMessage" name="myMessage" rows="5" required></textarea>
+
+            <input type="submit" value="Send Message">
+
+        </form>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 Yuan Kyle Hilario. All rights reserved.</p>
+</footer>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('myName').value.trim();
+        var email = document.getElementById('myEmail').value.trim();
+        var message = document.getElementById('myMessage').value.trim();
+
+        if (name === '' || email === '' || message === '') {
+            return;
+        }
+
+        document.getElementById('confirmName').textContent = name;
+        document.getElementById('confirmNameRepeat').textContent = name;
+        document.getElementById('confirmEmail').textContent = email;
+        document.getElementById('confirmMessage').innerHTML = message.replace(/\n/g, '<br>');
+
+        document.getElementById('formWrapper').style.display = 'none';
+        document.getElementById('confirmationBox').style.display = 'block';
+
+        var subject = encodeURIComponent('New Portfolio Contact Message from ' + name);
+        var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message);
+        window.location.href = 'mailto:yuankylehilario@baliuagu.edu.ph?subject=' + subject + '&body=' + body;
+    });
+</script>
+
+</body>
+</html>
